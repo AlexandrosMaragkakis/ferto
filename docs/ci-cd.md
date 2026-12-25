@@ -15,8 +15,8 @@ and [manual deployment](local-releases.md) remain available.
 
 ## What runs
 
-[Verify and deploy](https://github.com/AlexandrosMaragkakis/ferto/blob/2be5eae/.github/workflows/checks.yml) ran on pushes and pull
-requests. Its Verify job has read-only repository access and no production
+[Verify and deploy][former-checks] ran on pushes and pull requests. Its Verify
+job had read-only repository access and no production
 environment or Cloudflare credentials. It checks secrets/history, dependencies,
 TypeScript, application/simulator/operational/browser tests and the real demo,
 then packages a generic artifact. Generic artifacts and browser failure output
@@ -43,8 +43,11 @@ The separate production job runs only after verification succeeds, for a push
 to `main` in the explicitly configured repository with deployment enabled.
 It uses the production environment and receives the Cloudflare token only in
 the backup and deployment steps. PRs, forks and other branches cannot deploy.
-The [Reviewed release](https://github.com/AlexandrosMaragkakis/ferto/blob/2be5eae/.github/workflows/release.yml) workflow reused the
+The [Reviewed release][former-release] workflow reused the
 same checks and safeguards for a manual release; select `main`.
+
+[former-checks]: https://github.com/AlexandrosMaragkakis/ferto/blob/2be5eae/.github/workflows/checks.yml
+[former-release]: https://github.com/AlexandrosMaragkakis/ferto/blob/2be5eae/.github/workflows/release.yml
 
 Production jobs share one concurrency group and do not cancel a release in
 progress. GitHub may replace/reorder pending jobs, so the helper rejects a run

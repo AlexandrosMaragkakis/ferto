@@ -1,7 +1,7 @@
 # FERTO
 
-**The hosted FERTO service is being retired.** GitHub deployment has been
-disabled. The source code and local demo are available in this repository.
+**The hosted FERTO service is retired.** GitHub deployment is disabled.
+The source code and local demo are available in this repository.
 
 A small, self-hosted music-discovery app for finding unfamiliar songs from
 artists in one Spotify owner's library.
