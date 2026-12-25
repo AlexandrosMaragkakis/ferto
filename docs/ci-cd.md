@@ -1,4 +1,9 @@
-# GitHub checks and deployment
+# Historical GitHub checks and deployment
+
+GitHub Actions is disabled in this repository. The production deployment job
+and manual release workflow have been removed from the default branch. The
+remaining [Verify workflow](../.github/workflows/checks.yml) is available for
+forks. The rest of this page records the former production workflow.
 
 Keep developing in your local checkout. Once configured, the normal flow is:
 
@@ -10,7 +15,7 @@ and [manual deployment](local-releases.md) remain available.
 
 ## What runs
 
-[Verify and deploy](../.github/workflows/checks.yml) runs on pushes and pull
+[Verify and deploy](https://github.com/AlexandrosMaragkakis/ferto/blob/2be5eae/.github/workflows/checks.yml) ran on pushes and pull
 requests. Its Verify job has read-only repository access and no production
 environment or Cloudflare credentials. It checks secrets/history, dependencies,
 TypeScript, application/simulator/operational/browser tests and the real demo,
@@ -38,7 +43,7 @@ The separate production job runs only after verification succeeds, for a push
 to `main` in the explicitly configured repository with deployment enabled.
 It uses the production environment and receives the Cloudflare token only in
 the backup and deployment steps. PRs, forks and other branches cannot deploy.
-The [Reviewed release](../.github/workflows/release.yml) workflow reuses the
+The [Reviewed release](https://github.com/AlexandrosMaragkakis/ferto/blob/2be5eae/.github/workflows/release.yml) workflow reused the
 same checks and safeguards for a manual release; select `main`.
 
 Production jobs share one concurrency group and do not cancel a release in

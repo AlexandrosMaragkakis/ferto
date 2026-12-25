@@ -1,6 +1,7 @@
 # FERTO
 
-**[Live site](https://ferto.maragkakis-alexandros.workers.dev/)**
+**The hosted FERTO service is being retired.** GitHub deployment has been
+disabled. The source code and local demo are available in this repository.
 
 A small, self-hosted music-discovery app for finding unfamiliar songs from
 artists in one Spotify owner's library.
@@ -48,7 +49,7 @@ Cloudflare deployment work from the same checkout.
 - [Development and checks](docs/development.md): demo details, synthetic simulator, browser tests and release packaging.
 - [Backups and recovery](docs/backups-and-recovery.md): free-tier recovery limits, private local exports and restore procedures.
 - [Local releases](docs/local-releases.md): verified updates, deployment failure handling and operational status.
-- [GitHub CI/CD](docs/ci-cd.md): checks, optional deployment from `main`, encrypted backups and one-time setup.
+- [Historical GitHub deployment notes](docs/ci-cd.md): the former production workflow and its safeguards.
 
 The stack is a Vite frontend and a Cloudflare Worker with D1, Queues and a
 SQLite-backed Durable Object for request protection and storage recovery, using
@@ -106,10 +107,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for small changes and validation, and
 protections; [publication checks](docs/security-checks.md) cover credentials,
 history and release artifacts.
 
-Pushes and pull requests run verification without production credentials.
-Optional CI/CD deploys verified changes from `main` only after explicit setup
-and activation; it is disabled by default. Repository publication does not
-connect your Cloudflare account. Manual local deployment remains available.
+GitHub Actions is disabled in this repository. The verification workflow is
+available for forks, and the checks can also run locally.
 [Dependency guidance](docs/dependencies.md) explains the review process and
 configured update proposals. Deeper architecture is documented in the
 [flow diagrams](docs/flows/README.md) and [refresh measurements](docs/refresh-engine.md).
